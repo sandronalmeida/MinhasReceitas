@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:5050
+
+##################################################
+# GET - Listar todas as receitas
+##################################################
+GET {{baseUrl}}/api/receitas
+Accept: application/json
+
+###
+
+##################################################
+# GET - Buscar receita por ID
+##################################################
+GET {{baseUrl}}/api/receitas/1
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/api/receitas/5
+Accept: application/json 
+
+###
+
+##################################################
+# GET - Buscar receitas por TAG (slug alpha)
+##################################################
+GET {{baseUrl}}/api/receitas/tag/massas
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/api/receitas/tag/doces
+Accept: application/json
+
+###
+
+##################################################
+# POST - Criar nova receita
+##################################################
+POST {{baseUrl}}/api/receitas
+Content-Type: application/json
+
+{
+  "nome": "Lasanha de Carne",
+  "tag": "massas",
+  "ingredientes": [
+    "massa de lasanha",
+    "carne moída",
+    "molho de tomate",
+    "queijo mussarela"
+  ]
+}
+
+###
+
+##################################################
+# PUT - Atualizar ingredientes da receita (ID 1)
+##################################################
+PUT {{baseUrl}}/api/receitas/1
+Content-Type: application/json
+
+[
+  "macarrão",
+  "carne",
+  "molho de tomate",
+  "manjericão"
+]
+
+###
+
+##################################################
+# DELETE - Remover receita
+##################################################
+DELETE {{baseUrl}}/api/receitas/7
+Accept: application/json
